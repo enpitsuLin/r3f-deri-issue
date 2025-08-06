@@ -1,6 +1,6 @@
 'use client'
 
-import { Billboard, Html, TrackballControls } from '@react-three/drei';
+import { Html, TrackballControls } from '@react-three/drei';
 import { Canvas } from '@react-three/fiber';
 import { useMemo } from 'react';
 import * as THREE from 'three';
@@ -34,14 +34,14 @@ export function Dots() {
   }, [])
 
   return positions.map((position, index) => (
-    <Billboard position={position} key={index} >
-      <Html
-        center
-        distanceFactor={15}
-      >
-        <ShowHtmlStyle />
-      </Html>
-    </Billboard >
+    <Html
+      center
+      distanceFactor={15}
+      position={position}
+      key={index}
+    >
+      <ShowHtmlStyle />
+    </Html>
   ))
 }
 
